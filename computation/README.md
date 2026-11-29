@@ -1,6 +1,6 @@
 # Computation
 
-The numbers in the paper come from closed forms for the power kernel and, for other kernels, from a Galerkin solver. This folder contains the solver, the script that draws the figures, and the scripts with which the identities and theorems were checked numerically. The proofs do not depend on any of it.
+The numbers in the paper come from closed forms for the power kernel and, for other kernels, from a Galerkin solver. This folder contains the solver, the scripts that produce the tables and figures, and the scripts with which the identities and theorems were checked numerically. The proofs do not depend on any of it.
 
 ## Run
 
@@ -23,6 +23,7 @@ Every script is run from `code/`, prints its results and needs no network access
 | Script | What it does | In the paper |
 | --- | --- | --- |
 | `figures.py` | Draws Figures 1 to 4 into `computation/figures/`. | Figures 1 to 4 |
+| `tables.py` | Prints Tables 1 and 2 from the closed forms for the power kernel. | Tables 1 and 2 |
 | `verify_family.py` | Closed forms for the power kernel, time reversal and the Gram identity; the standstill costs against a direct solution; the monotonicity statements on kernels that satisfy condition (H). | Sections 3 to 6 |
 | `acc_check.py` | Accuracy of the discrete constants against the closed forms. | Appendix C.3 |
 | `check_constants.py` | The participation threshold, the cost of a coalition that pools its inventories, and the bounds with a permanent component against a direct solution, with the limiting standstill costs. | Propositions 3.7 and 6.1, Section 6.2 |
