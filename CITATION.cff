@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "Crowded Execution under Singular Price Impact"
+version: "V_202611"
+date-released: 2026-11-29
+abstract: "What does a race to sell cost, and why do agreements to slow it down fail? The paper, its PDF and LaTeX source, and the computation behind the reported numbers."
+authors:
+  - family-names: Ouyang
+    given-names: "Letao (Theodore)"
+repository-code: "https://github.com/130U/RESEARCH-Crowded-Execution-under-Singular-Price-Impact"
+keywords:
+  - "mathematical finance"
+  - "optimal execution"
+  - "transient price impact"
+  - "Nash equilibrium"
+  - "potential theory"
+  - "price of anarchy"
+preferred-citation:
+  type: unpublished
+  title: "Crowded Execution under Singular Price Impact"
+  authors:
+    - family-names: Ouyang
+      given-names: "Letao (Theodore)"
+  year: 2026

@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+*.aux
+*.log
+*.out
+*.toc
+*.thm
+*.synctex.gz
+paper/source/build/
+computation/figures/
+computation/data/prices/
+computation/code/*.json
