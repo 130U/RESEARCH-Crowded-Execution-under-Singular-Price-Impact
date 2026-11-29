@@ -117,10 +117,12 @@ strategies does not yield an equilibrium \citep{CN2}.
 Empirically, however, price impact does not decay exponentially: estimated price responses to trades decay
 approximately as a power of lag, with exponents between about $0.1$ and $0.5$ \citep{BGPW,BKP,MLKB}, so the
 implied kernel diverges at zero; power-law decay also emerges from no-arbitrage restrictions in Hawkes order-flow
-models \citep{JR}. As Campbell and Nutz note in both papers, a kernel satisfying $G(0+)=\infty$ penalizes block
-trades infinitely by itself and may therefore admit an equilibrium without extra regularization. Their uniqueness
-theorem \citep[Section~6]{CN2} covers singular kernels, while existence was left open. In this paper we prove that
-a Nash equilibrium exists for every inventory profile and characterize its structure and costs.
+models \citep{JR}. In the conclusion of their paper, \citet{CN1} observe that a singular kernel charges an
+infinite cost to block trades, so that an equilibrium may exist without extra regularization.
+\citet[Theorem~6.8]{CN2} extend their de-randomization and uniqueness results to kernels with $G(0+)=\infty$ and
+point out that this theorem makes no assertion about the existence of an equilibrium, a question on which they
+know of no work. In this paper we prove that a Nash equilibrium exists for every inventory profile and
+characterize its structure and costs.
 
 \subsection{The equilibrium}
 
@@ -152,7 +154,12 @@ The execution game then admits a unique Nash equilibrium (Theorem~\ref{thm:nash}
   \mu_i=\xbar\,m_N+(x_i-\xbar)\,m_0,\qquad \xbar=\frac1N\sum_{j=1}^Nx_j .
 \end{equation}
 Each trader executes the average inventory $\xbar$ along the \emph{crowd schedule} $m_N$ and her deviation
-$x_i-\xbar$ along the \emph{residual schedule} $m_0$, which depends only on $G$ and $T$. To
+$x_i-\xbar$ along the \emph{residual schedule} $m_0$, which depends only on $G$ and $T$. The form
+of~\eqref{eq:intro-nash}, one function of time multiplying the mean inventory and another multiplying the deviation
+from it, follows from the linearity of the first-order conditions and is shared with the exponential-kernel
+equilibria of \citet{CN1}. What is new is that for singular kernels both schedules exist without any
+regularization, as nonnegative measures of finite energy, and that they belong to the
+family~\eqref{eq:intro-family}, whose structure determines the costs described below. To
 implement~\eqref{eq:intro-nash}, a trader needs to know only her own position, the aggregate inventory, and $N$;
 how the remaining inventory is split among competitors is irrelevant. When intermediate purchases are prohibited,
 as is typical for a prime broker liquidating seized collateral, existence and uniqueness still hold
@@ -229,7 +236,10 @@ conditions become Fredholm equations of the second kind, which admit unique equi
 \citep{Strehle} as well as in the Volterra games with signals and mean-field interaction solved by \citet{NV} and
 \citet{AJNV}; Theorem~\ref{thm:regular} connects those regularized models to the singular limit as the rate
 penalty vanishes. Related mean-field and self-exciting formulations of crowded liquidation are studied by
-\citet{CL}, \citet{FHX}, and \citet{CJ}.
+\citet{CL}, \citet{FHX}, and \citet{CJ}. Closed-loop competition is studied by \citet{MMN}: in a game with a
+common trading signal, they prove that a closed-loop Nash equilibrium exists when the price impact parameter is
+small enough and that it lies closer to the central-planner solution than the open-loop equilibrium, by a modest
+amount for plausible parameter values.
 
 In the single-agent setting, transient linear impact leads to a Fredholm equation of the first kind
 \citep{GSS,ASS}, including in the presence of signals \citep{AJN}, while optimal execution in a general
@@ -875,6 +885,7 @@ this section). Here $H_N(\tfrac12)=m_N([0,T/2])$ is the fraction of the average 
 half of the horizon, and the last line of each block gives $0.1^{\gamma}$, the fraction of any deviation from the
 average executed by the residual schedule in the final tenth of the horizon.}
 \label{tab:power}
+\medskip
 \begin{tabular}{@{}llcccc@{}}
 \toprule
 $\gamma$ & & $N=2$ & $N=6$ & $N=20$ & $N=\infty$ \\
@@ -1282,6 +1293,7 @@ $N=6$ and $\gamma=0.42$, the sign change occurs at $t^*=0.73\,T$, where cumulati
 Entries are costs divided by the cost $N\kappa_1$ that each trader bears under full cooperation, from
 Theorem~\ref{thm:commit} and Proposition~\ref{prop:lone}.}
 \label{tab:standstill}
+\medskip
 \begin{tabular}{@{}llcccccc@{}}
 \toprule
 $\gamma$ & & $K=1$ & $K=2$ & $K=3$ & $K=4$ & $K=5$ & $K=6$ \\
@@ -1454,11 +1466,12 @@ not appear on the nine-row loss table (whose entries sum to $9{,}899$ million, p
 million).
 
 The strategic incentives in this episode agree in direction with the results of Section~\ref{sec:coordination}:
-unanimous
-participation in a binding standstill is not an equilibrium (Corollary~\ref{cor:participation}), smaller holders
-have an incentive not to sign (Proposition~\ref{prop:whosigns}), unilateral defection remains profitable under a
-sell-only collateral liquidation (Proposition~\ref{prop:sellstandstill}), and once two or more of six equal
-holders stay out, signatories pay more than in an open race (Theorem~\ref{thm:unravel}). By contrast, transient
+unanimous participation in a binding standstill is not an equilibrium (Corollary~\ref{cor:participation}),
+unilateral defection remains profitable under a sell-only collateral liquidation
+(Proposition~\ref{prop:sellstandstill}), and once two or more of six equal holders stay out, signatories pay more
+than in an open race (Theorem~\ref{thm:unravel}). Proposition~\ref{prop:whosigns} also predicts that the smaller
+holders are the ones who prefer not to sign. We do not test this prediction: the losses above depend on when each
+bank sold as well as on how much it held. By contrast, transient
 price impact alone cannot explain the dollar scale of the loss dispersion: in Table~\ref{tab:standstill} at $N=6$,
 $K=3$ and $\gamma=0.42$, a committed trader's cost is only $15\%$ above a defector's, far smaller than a gap of
 billions of dollars. Most of the realized losses came from persistent price declines: between the closes of 22 and
@@ -1579,8 +1592,9 @@ decreases.
 
 Several questions remain open. First, our analysis is restricted to open-loop strategies fixed at $t=0$; a natural
 extension is the closed-loop game in which participants condition dynamically on observed prices or rival order
-flow, particularly under private inventories where prices reveal positions over time beyond the static equilibrium
-of Remark~\ref{rem:private}. Second, it remains open to characterize the exact class of kernels under
+flow \citep[cf.][]{MMN}, particularly under private inventories where prices reveal positions over time beyond
+the static equilibrium of Remark~\ref{rem:private}. Second, it remains open to characterize the exact class of
+kernels under
 Assumption~\ref{ass:G} for which expected price paths are monotone and $(m_\theta)$ is ordered in $\theta$,
 between the sufficient condition~(H) and the counterexample of Proposition~\ref{prop:outside}. Finally, empirical
 metaorder impact is concave in order size \citep{MLKB,BucciCo}, so the linear propagator used here, as in
@@ -1601,7 +1615,7 @@ The facts about the Archegos liquidation are taken from public documents: the Sp
 \citep{CStrading,Nomura,MS1Q21,DB1Q21}. Daily closing prices were retrieved from Yahoo Finance, directly or through
 archived copies for securities that have since been delisted or renamed; the price series are not redistributed,
 and the repository below lists the source of each one. The Python scripts that solve the discretized games, verify
-the closed forms, and produce all tables and figures are openly available at
+the closed forms, and produce all tables and figures are publicly available at
 \url{https://github.com/130U/RESEARCH-Crowded-Execution-under-Singular-Price-Impact}.
 
 \clearpage
@@ -1743,6 +1757,10 @@ price impact. \emph{Market Microstructure and Liquidity}, \emph{5}, 2050001. \do
 Maitrier, G., Loeper, G., Kanazawa, K., \& Bouchaud, J.-P. (2026). The `double' square-root law: Evidence for
 the mechanical origin of market impact using Tokyo Stock Exchange data. \emph{Quantitative Finance}, \emph{26},
 491--503. \doi{10.1080/14697688.2026.2615106}
+
+\bibitem[{Micheli et~al.}(2023){Micheli, Muhle-Karbe, \citeand{} Neuman}]{MMN}
+Micheli, A., Muhle-Karbe, J., \& Neuman, E. (2023). Closed-loop Nash competition for liquidity.
+\emph{Mathematical Finance}, \emph{33}, 1082--1118. \doi{10.1111/mafi.12409}
 
 \bibitem[{Morgan Stanley}(2021)]{MS1Q21}
 Morgan Stanley. (2021). \emph{First quarter 2021 earnings release}. New York, 16 April 2021.

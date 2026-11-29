@@ -62,7 +62,7 @@ This is a working draft, formatted as a manuscript for *Mathematical Finance*: d
 
 | Path | Contents |
 | --- | --- |
-| [`paper/paper.pdf`](paper/paper.pdf) | The paper: 66 double-spaced pages with proofs, four figures and bibliography |
+| [`paper/paper.pdf`](paper/paper.pdf) | The paper: 67 double-spaced pages with proofs, four figures and bibliography |
 | [`paper/titlepage.pdf`](paper/titlepage.pdf) | The separate title page |
 | [`paper/source/`](paper/source/) | Their LaTeX source (`manuscript.tex`, `titlepage.tex`) and the figures |
 | [`paper/citation.bib`](paper/citation.bib) | The BibTeX entry |

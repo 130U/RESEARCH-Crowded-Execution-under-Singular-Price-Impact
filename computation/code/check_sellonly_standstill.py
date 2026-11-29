@@ -9,7 +9,9 @@ purchases:
   the extra cost of a committed trader is at least (N kappa_1 - J)/(N-1),
   J is of the order N^(2 gamma/(1+gamma)).
 
-The proposition is proved in the paper; this is a check.
+Each line prints the four terms of the first chain in that order, with the supremum taken over a list of values
+of theta, and then the two sides of the second statement.  The proposition is proved in the paper; this is a
+check.
 """
 import numpy as np
 
@@ -61,7 +63,8 @@ for g in (0.26, 0.42, 0.48):
         extra = -(P @ m1) @ (nu - m1)             # additional cost of a committed trader
         slope = "" if prev is None else f", local exponent {np.log(J / prev[1]) / np.log(N / prev[0]):.3f}"
         ok = (N - 2) * (c0 - k1) <= sup + 1e-9 and sup <= saving + 1e-7 and saving < (N - 1) * k1 and extra >= saving / (N - 1) - 1e-9
-        print(f"  N={N:3d}: J={J:9.5f} ({J/(N*k1):.4f} of the cooperative cost)  saving={saving:9.5f}  in [{(N-2)*(c0-k1):9.5f}, {sup:9.5f}] .. < {(N-1)*k1:9.5f}"
+        print(f"  N={N:3d}: J={J:9.5f} ({J/(N*k1):.4f} of the cooperative cost)  bounds on the saving:"
+              f" {(N-2)*(c0-k1):8.5f} <= {sup:8.5f} <= saving={saving:9.5f} < {(N-1)*k1:9.5f}"
               f"  extra per committed trader={extra:.5f} >= {saving/(N-1):.5f}  stops at t={t[1:][nu > 1e-10].max():.4f}"
               f"{slope}  {'ok' if ok else 'VIOLATED'}")
         prev = (N, J)

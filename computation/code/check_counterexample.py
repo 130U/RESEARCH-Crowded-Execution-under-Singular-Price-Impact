@@ -9,6 +9,12 @@ Claim (proved in the paper by letting eps -> 0):
   * U(0+) <= 1/(theta+1) + theta/(theta+1) * exp(-k T) < 1/2 when T > T*(theta) = x log(1 + 1/x), x = (theta-1)/(theta+1).
 Hence for small eps the displacement is not monotone and m_theta([0,t]) < m_1([0,t]) for small t.
 
+The script also prints the smallest cell mass of each discrete schedule.  The discrete solution is not constrained
+to be nonnegative.  Next to the endpoints, where the cells have width of order 1e-6 T, it oscillates from cell to
+cell, and a single cell can carry a negative mass of order 1e-6 (here for T = 0.4, theta = 6).  The distribution
+functions and displacements printed below agree to about three digits when n is halved or doubled.  The schedules
+m_theta themselves are nonnegative (Theorem 2.4).
+
 The proposition is proved in the paper; this is a check.  Run from this directory:  python check_counterexample.py
 """
 import numpy as np

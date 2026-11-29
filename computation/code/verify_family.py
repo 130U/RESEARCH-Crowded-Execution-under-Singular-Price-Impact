@@ -78,7 +78,7 @@ for g in (0.26, 0.42, 0.48):
     e = 1e-4
     c2nd = (c_theta(g, 1 + e) - 2 * c_theta(g, 1) + c_theta(g, 1 - e)) / e**2
     cot = 1 / np.tan(np.pi * g / 2)
-    vartheta = (cot**2 * (polygamma(1, (1 - g) / 2) - polygamma(1, (1 + g) / 2)) / np.pi**2 - 1) / 4
+    vartheta = cot**2 * (polygamma(1, 0.5) - polygamma(1, (1 + g) / 2)) / (2 * np.pi**2)     # formula (6.7)
     out = []
     for N in (3, 6, 20):
         mu, _ = solve_unit(P + P.T, forcing=(N - 1) * (P @ b))
